@@ -1,7 +1,7 @@
 name: lista16_models
 description: Modelos compartilhados da Lista 16 (cadastro, lista, desafios, conteúdo do site, publicação e enums).
 publish_to: none
-version: 0.16.0
+version: 1.0.0
 
 environment:
   sdk: ^3.14.0

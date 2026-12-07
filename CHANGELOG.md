@@ -1,4 +1,4 @@
-## 0.16.0
+## 1.0.0
 
 Autalização do dart e dos pacotes.
 
