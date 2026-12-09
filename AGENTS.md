@@ -70,8 +70,12 @@ cada item, nunca por `.name`. Modelo é `@immutable`, com `==` e `hashCode`.
 ## Versão
 
 Mudou o contrato: nova versão no `pubspec.yaml`, entrada no `CHANGELOG.md` e tag `vX.Y.Z`. Nos
-consumidores, suba o `ref:` da dependência, rode `dart pub get` (ou `flutter pub get`) e ponha o
-`pubspec.lock` no mesmo commit.
+consumidores, suba a dependência (o `version:` na API e no painel, o `ref:` no site), rode
+`dart pub get` (ou `flutter pub get`) e ponha o `pubspec.lock` no mesmo commit.
+
+Desde a 1.0.0 vale o semver: acréscimo sobe o meio, correção sobe o fim, quebra do contrato sobe
+o primeiro número. Quebra agora tem custo: a API, o painel e o site sobem juntos, e o banco de
+produção tem dados reais (migração que preserva, nunca banco novo). Prefira acrescentar a quebrar.
 
 ## Formatação
 
