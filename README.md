@@ -5,17 +5,22 @@ Modelos compartilhados da **Lista 16** (piloto, carro, dupla, evento e enums), u
 ([admin_lista16](https://github.com/saulogatti/admin_lista16)) e pelo site
 ([site_lista16](https://github.com/saulogatti/site_lista16)).
 
-Os projetos dependem deste pacote via git, travados numa tag de versão:
+Os projetos dependem deste pacote via git, pelas tags de versão (`vX.Y.Z`):
 
 ```yaml
 dependencies:
   lista16_models:
     git:
       url: https://github.com/saulogatti/lista16_models.git
-      ref: v0.13.0
+      tag_pattern: "v{{version}}"
+    version: ^1.0.0
 ```
 
+A API e o painel usam essa forma; o site trava a tag (`ref: v1.0.0`).
+
 Mudou o contrato: nova versão no `pubspec.yaml`, entrada no `CHANGELOG.md` e tag `vX.Y.Z`.
+Desde a 1.0.0 a versão segue o semver: só acréscimo sobe o meio (1.1.0), correção sobe o fim
+(1.0.1) e quebra do contrato sobe o primeiro número (2.0.0).
 
 ## O que tem
 
