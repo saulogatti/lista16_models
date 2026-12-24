@@ -61,6 +61,7 @@ void main() {
       contacts: SiteContacts(whatsapp: '16999990000', instagram: 'lista_teste'),
     ),
     sponsors: const [Sponsor(id: 's1', name: 'Oficina Teste', logo: photo, position: 0)],
+    videos: const [Video(id: 'v1', title: 'Final', youtubeId: 'aB3_-xYz012', position: 0)],
     ladder: const [
       LadderEntry(position: 1, duo: first),
       LadderEntry(position: 2, duo: second),
@@ -94,6 +95,12 @@ void main() {
     final json = overTheWire(data.toJson())..[PublishedDataJsonKeys.formatVersion] = 2;
 
     expect(() => PublishedData.fromJson(json), throwsFormatException);
+  });
+
+  test('arquivo de antes dos vídeos lê a lista deles vazia', () {
+    final json = overTheWire(data.toJson())..remove(PublishedDataJsonKeys.videos);
+
+    expect(PublishedData.fromJson(json).videos, isEmpty);
   });
 
   test('lista ausente lança FormatException', () {

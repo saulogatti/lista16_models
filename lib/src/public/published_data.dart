@@ -5,6 +5,7 @@ import 'package:lista16_models/src/public/ladder_entry.dart';
 import 'package:lista16_models/src/public/race_event.dart';
 import 'package:lista16_models/src/public/site_content.dart';
 import 'package:lista16_models/src/public/sponsor.dart';
+import 'package:lista16_models/src/public/video.dart';
 import 'package:meta/meta.dart';
 
 /// Chaves JSON de [PublishedData].
@@ -16,6 +17,7 @@ abstract final class PublishedDataJsonKeys {
   static const events = 'events';
   static const content = 'content';
   static const sponsors = 'sponsors';
+  static const videos = 'videos';
   static const ladder = 'ladder';
   static const challenges = 'challenges';
   static const history = 'history';
@@ -38,6 +40,7 @@ final class PublishedData {
     this.events = const [],
     this.content = const SiteContent(),
     this.sponsors = const [],
+    this.videos = const [],
     this.ladder = const [],
     this.challenges = const [],
     this.history = const [],
@@ -57,6 +60,10 @@ final class PublishedData {
       events: readObjectList(json, PublishedDataJsonKeys.events, RaceEvent.fromJson),
       content: SiteContent.fromJson(readMap(json, PublishedDataJsonKeys.content)),
       sponsors: readObjectList(json, PublishedDataJsonKeys.sponsors, Sponsor.fromJson),
+      // Entrou na 1.1.0: o arquivo publicado antes dela não tem a chave.
+      videos: json[PublishedDataJsonKeys.videos] == null
+          ? const []
+          : readObjectList(json, PublishedDataJsonKeys.videos, Video.fromJson),
       ladder: readObjectList(json, PublishedDataJsonKeys.ladder, LadderEntry.fromJson),
       challenges: readObjectList(json, PublishedDataJsonKeys.challenges, Challenge.fromJson),
       history: readObjectList(json, PublishedDataJsonKeys.history, Challenge.fromJson),
@@ -85,6 +92,9 @@ final class PublishedData {
   /// Patrocinadores, na ordem de exibição.
   final List<Sponsor> sponsors;
 
+  /// Vídeos do YouTube, na ordem de exibição. Vazia no arquivo publicado antes da 1.1.0.
+  final List<Video> videos;
+
   /// A lista, da 1ª posição para baixo. Pode ter menos de 10.
   final List<LadderEntry> ladder;
 
@@ -104,6 +114,7 @@ final class PublishedData {
     PublishedDataJsonKeys.events: [for (final event in events) event.toJson()],
     PublishedDataJsonKeys.content: content.toJson(),
     PublishedDataJsonKeys.sponsors: [for (final sponsor in sponsors) sponsor.toJson()],
+    PublishedDataJsonKeys.videos: [for (final video in videos) video.toJson()],
     PublishedDataJsonKeys.ladder: [for (final entry in ladder) entry.toJson()],
     PublishedDataJsonKeys.challenges: [for (final challenge in challenges) challenge.toJson()],
     PublishedDataJsonKeys.history: [for (final challenge in history) challenge.toJson()],
@@ -118,6 +129,7 @@ final class PublishedData {
       listEquals(other.events, events) &&
       other.content == content &&
       listEquals(other.sponsors, sponsors) &&
+      listEquals(other.videos, videos) &&
       listEquals(other.ladder, ladder) &&
       listEquals(other.challenges, challenges) &&
       listEquals(other.history, history);
@@ -130,6 +142,7 @@ final class PublishedData {
     Object.hashAll(events),
     content,
     Object.hashAll(sponsors),
+    Object.hashAll(videos),
     Object.hashAll(ladder),
     Object.hashAll(challenges),
     Object.hashAll(history),

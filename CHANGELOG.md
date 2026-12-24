@@ -1,3 +1,15 @@
+## 1.1.0
+
+Vídeos do YouTube no site. Só acrescenta.
+
+- `Video`: vídeo que a organização escolheu para o site mostrar no player, com o título, o
+  código no YouTube (`youtubeId`) e a ordem de exibição. `watchUrl` é a página dele.
+- `VideoInputJsonKeys`: chaves do corpo com que o painel cria e edita o vídeo. O painel manda o
+  link (`url`), e a API tira o código.
+- `PublishedData.videos`: os vídeos no arquivo publicado, chave `videos`. O formato continua 1:
+  sem a chave, a lista fica vazia.
+- `TextLimits.videoTitle` (100) e `TextLimits.videoLink` (1000).
+
 ## 1.0.0
 
 Autalização do dart e dos pacotes.
