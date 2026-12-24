@@ -34,6 +34,12 @@ abstract final class TextLimits {
   /// Link do patrocinador.
   static const sponsorLink = 1000;
 
+  /// Título do vídeo.
+  static const videoTitle = 100;
+
+  /// Link do vídeo no YouTube, como o painel manda.
+  static const videoLink = 1000;
+
   /// Pista do evento.
   static const eventTrack = 80;
 

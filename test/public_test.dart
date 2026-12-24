@@ -373,4 +373,29 @@ void main() {
       expect(() => Sponsor.fromJson(link), throwsFormatException);
     });
   });
+
+  group('Video', () {
+    const video = Video(
+      id: '019a1b2c-0000-7000-8000-000000000006',
+      title: 'Final da 3ª etapa',
+      youtubeId: 'aB3_-xYz012',
+      position: 1,
+    );
+
+    test('ida e volta no JSON', () {
+      expect(Video.fromJson(overTheWire(video.toJson())), video);
+    });
+
+    test('a página do vídeo sai do código', () {
+      expect(video.watchUrl, 'https://www.youtube.com/watch?v=aB3_-xYz012');
+    });
+
+    test('sem o código, ou com posição que não é inteiro, lança FormatException', () {
+      final missing = video.toJson()..remove(VideoJsonKeys.youtubeId);
+      final text = video.toJson()..[VideoJsonKeys.position] = '1';
+
+      expect(() => Video.fromJson(missing), throwsFormatException);
+      expect(() => Video.fromJson(text), throwsFormatException);
+    });
+  });
 }
